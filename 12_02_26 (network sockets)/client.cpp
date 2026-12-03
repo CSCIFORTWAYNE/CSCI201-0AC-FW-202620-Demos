@@ -43,8 +43,37 @@ int main(int argc, char *argv[])
         {
             throw std::logic_error("Unable to open socket.");
         }
-        inet_ntop(servInfo->ai_family, (sockaddr_in *)servInfo->ai_addr, s, INET_ADDRSTRLEN);
+        inet_ntop(servInfo->ai_family, &(((sockaddr_in *)servInfo->ai_addr)->sin_addr), s, INET_ADDRSTRLEN);
         std::cout << "Client: attempting connection to " << s << std::endl;
+
+        rv = connect(sock, servInfo->ai_addr, servInfo->ai_addrlen);
+        if (rv == -1)
+        {
+            close(sock);
+            throw std::logic_error("Unable to connect to the server");
+        }
+        int input = 0;
+        std::cout << "Enter the strting number: ";
+        std::cin >> input;
+        while (!std::cin)
+        {
+            resetStream();
+            std::cout << "Enter the strting number: ";
+            std::cin >> input;
+        }
+        u_int32_t val = static_cast<u_int32_t>(input);
+        val = htonl(val);
+        rv = send(sock, &val, sizeof(val), 0);
+        if (rv == -1)
+        {
+            close(sock);
+            throw std::logic_error("Client is unable to send.");
+        }
+        rv = recv(sock, &val, sizeof(val), 0);
+        val = ntohl(val);
+        std::cout << "Server Response: " << val << std::endl;
+
+        close(sock);
     }
     catch (const std::runtime_error &e)
     {
@@ -52,7 +81,7 @@ int main(int argc, char *argv[])
     }
     catch (const std::exception &e)
     {
-        std::cerr << e.what() << '\n';
+        std::cerr << e.what() << ": " << strerror(errno) << '\n';
     }
 
     return 0;
