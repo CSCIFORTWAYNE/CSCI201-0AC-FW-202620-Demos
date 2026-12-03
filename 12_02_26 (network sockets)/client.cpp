@@ -13,11 +13,24 @@
 #include <unistd.h>
 #include <errno.h>
 #include <bits/stdc++.h>
+#include "suit.h"
 
 void resetStream();
 
 int main(int argc, char *argv[])
 {
+
+    std::map<suitType, std::string> suitSymbols;
+    suitSymbols[suitType::CLUBS] = "♣";
+    suitSymbols[suitType::DIAMONDS] = "♦";
+    suitSymbols[suitType::HEARTS] = "♥";
+    suitSymbols[suitType::SPADES] = "♠";
+    std::map<int, suitType> suitNumbers;
+    suitNumbers[1] = suitType::HEARTS;
+    suitNumbers[2] = suitType::SPADES;
+    suitNumbers[3] = suitType::CLUBS;
+    suitNumbers[4] = suitType::DIAMONDS;
+
     int sock;
     int rv;
     addrinfo hints;
@@ -38,42 +51,81 @@ int main(int argc, char *argv[])
         {
             throw std::runtime_error("getaddrinfo error");
         }
-        sock = socket(servInfo->ai_family, servInfo->ai_socktype, servInfo->ai_protocol);
-        if (sock == -1)
+        while (true)
         {
-            throw std::logic_error("Unable to open socket.");
-        }
-        inet_ntop(servInfo->ai_family, &(((sockaddr_in *)servInfo->ai_addr)->sin_addr), s, INET_ADDRSTRLEN);
-        std::cout << "Client: attempting connection to " << s << std::endl;
+            sock = socket(servInfo->ai_family, servInfo->ai_socktype, servInfo->ai_protocol);
+            if (sock == -1)
+            {
+                throw std::logic_error("Unable to open socket.");
+            }
+            inet_ntop(servInfo->ai_family, &(((sockaddr_in *)servInfo->ai_addr)->sin_addr), s, INET_ADDRSTRLEN);
+            std::cout << "Client: attempting connection to " << s << std::endl;
 
-        rv = connect(sock, servInfo->ai_addr, servInfo->ai_addrlen);
-        if (rv == -1)
-        {
-            close(sock);
-            throw std::logic_error("Unable to connect to the server");
-        }
-        int input = 0;
-        std::cout << "Enter the strting number: ";
-        std::cin >> input;
-        while (!std::cin)
-        {
-            resetStream();
-            std::cout << "Enter the strting number: ";
+            rv = connect(sock, servInfo->ai_addr, servInfo->ai_addrlen);
+            if (rv == -1)
+            {
+                close(sock);
+                throw std::logic_error("Unable to connect to the server");
+            }
+
+            int input = 0;
+            std::cout << "Pick a suit: ";
+            int i = 1;
+            for (auto it = suitSymbols.begin(); it != suitSymbols.end(); ++it)
+            {
+                std::cout << i++ << ": " << it->second << std::endl;
+            }
             std::cin >> input;
-        }
-        u_int32_t val = static_cast<u_int32_t>(input);
-        val = htonl(val);
-        rv = send(sock, &val, sizeof(val), 0);
-        if (rv == -1)
-        {
-            close(sock);
-            throw std::logic_error("Client is unable to send.");
-        }
-        rv = recv(sock, &val, sizeof(val), 0);
-        val = ntohl(val);
-        std::cout << "Server Response: " << val << std::endl;
+            while (!std::cin || input < 1 || input > 4)
+            {
+                if (!std::cin)
+                {
+                    resetStream();
+                }
+                i = 1;
+                std::cout << "Pick a suit: ";
+                for (auto it = suitSymbols.begin(); it != suitSymbols.end(); ++it)
+                {
+                    std::cout << i++ << ": " << it->second << std::endl;
+                }
+                std::cin >> input;
+            }
+            suitType suit = suitNumbers[input];
+            u_int32_t val = static_cast<u_int32_t>(suit);
+            val = htonl(val);
+            rv = send(sock, &val, sizeof(val), 0);
+            if (rv == -1)
+            {
+                close(sock);
+                throw std::logic_error("Client is unable to send.");
+            }
+            int numBytes = recv(sock, &val, sizeof(val), 0);
+            if (numBytes == -1)
+            {
+                close(sock);
+                throw std::logic_error("Client is unable to receive.");
+            }
 
-        close(sock);
+            val = ntohl(val);
+            char *buffer = new char[val + 1];
+            numBytes = recv(sock, buffer, val, 0);
+            if (numBytes == val)
+            {
+                buffer[val] = '\0';
+                std::cout << "Server Response: " << buffer << "A" << suitSymbols[suit] << std::endl;
+            }
+            char y;
+            std::cout << "\033[0m";
+            std::cout << "Do you want to see another? ";
+            std::cin >> y;
+            y = toupper(y);
+            if (y != 'Y')
+            {
+                break;
+            }
+
+            close(sock);
+        }
     }
     catch (const std::runtime_error &e)
     {
