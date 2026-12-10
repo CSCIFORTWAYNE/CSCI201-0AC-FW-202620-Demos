@@ -1,0 +1,19 @@
+LAYOUT(MainAppWindow, 720, 420)
+END_LAYOUT
+
+LAYOUT(DrinkForm, 700, 400)
+	ITEM(Upp::Switch, base, SetLabel(t_("Coffee\nTea\nCream")).SetFont(Upp::StdFontZ(16)).LeftPosZ(156, 76).TopPosZ(36, 72))
+	ITEM(Upp::LabelBox, baseLbl, SetLabel(t_("Drink Base")).SetFont(Upp::StdFontZ(16)).LeftPosZ(148, 100).TopPosZ(12, 104))
+	ITEM(Upp::Switch, temp, SetLabel(t_("Hot\nIced\nBlended")).SetFont(Upp::StdFontZ(16)).HSizePosZ(284, 324).TopPosZ(36, 72))
+	ITEM(Upp::LabelBox, tempLbl, SetLabel(t_("Drink Temperature")).SetFont(Upp::StdFontZ(16)).HSizePosZ(276, 260).TopPosZ(12, 104))
+	ITEM(Upp::Switch, size, SetLabel(t_("Small\nMedium\nLarge")).SetFont(Upp::StdFontZ(16)).LeftPosZ(36, 84).TopPosZ(36, 72))
+	ITEM(Upp::LabelBox, sizeLbl, SetLabel(t_("Drink Size")).SetFont(Upp::StdFontZ(16)).LeftPosZ(20, 100).TopPosZ(12, 104))
+	ITEM(Upp::DropList, dairy, LeftPosZ(36, 196).TopPosZ(148, 24))
+	ITEM(Upp::LabelBox, dairyLbl, SetLabel(t_("Dairy Choice")).SetFont(Upp::StdFontZ(16)).LeftPosZ(20, 228).VSizePosZ(120, 208))
+	ITEM(GridLayoutCtrl, flavorOptions, HSizePosZ(32, 268).TopPosZ(220, 124))
+	ITEM(Upp::LabelBox, flavorLbl, SetLabel(t_("Flavors")).SetFont(Upp::StdFontZ(16)).LeftPosZ(20, 420).TopPosZ(196, 160))
+	ITEM(Upp::EditString, price, SetFont(Upp::StdFontZ(16)).SetEditable(false).WantFocus(false).LeftPosZ(284, 148).TopPosZ(148, 24))
+	ITEM(Upp::LabelBox, priceLbl, SetLabel(t_("Price")).SetFont(Upp::StdFontZ(16)).LeftPosZ(276, 164).TopPosZ(120, 72))
+	ITEM(Upp::Button, addBtn, SetLabel(t_("Add Drink")).SetFont(Upp::StdFontZ(16)).LeftPosZ(20, 416).TopPosZ(364, 28))
+END_LAYOUT
+

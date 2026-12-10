@@ -33,18 +33,24 @@ enum flavType
     FRENCHVANILLA,
     STRAWBERRY,
     PEPPERMINT,
-    MANGO
+    MANGO,
+    HORCHATA,
+    RAZZLEBERRY,
+    COOKIESNCREAM,
+    BLACKCURRANT,
+    ALMOND,
+    ORANGE
 
 };
 enum tempType
-    {
-        HOT,
-        ICE,
-        BLEND
-    };
-    
+{
+    HOT,
+    ICE,
+    BLEND
+};
+
 const int NUM_DAIRY = 6;
-const int NUM_FLAV = 12;
+const int NUM_FLAV = 18;
 
 const std::string dairyStr[] = {"None",
                                 "Skim Milk",
@@ -52,16 +58,16 @@ const std::string dairyStr[] = {"None",
                                 "Oat Milk",
                                 "Cream",
                                 "Almond Milk"};
-class drink
+class Drink
 {
 public:
-    
-    drink(baseType b, tempType t, sizeType s, std::string dairy);
+    Drink(baseType b, tempType t, sizeType s, std::string dairy);
     std::string getBaseStr() const;
     std::string getTemperature() const;
     std::string getSize() const;
     std::string getDairy() const;
     std::string getFlavor() const;
+    int getNumFlavor() const;
     double getPrice() const;
     void setBase(baseType b);
     void setTemperature(tempType t);
@@ -71,6 +77,7 @@ public:
     void removeFlavor(flavType);
     void removeAllFlavor();
     std::string toString() const;
+
     static std::map<baseType, std::string> baseToStr; // map for output
     static std::map<std::string, baseType> strToBase; // map for input
     static std::map<sizeType, std::string> sizeToStr;
@@ -79,8 +86,11 @@ public:
     static std::map<std::string, tempType> strToTemp;
     static std::map<flavType, std::string> flavToStr;
     static std::map<std::string, flavType> strToFlav;
-    bool operator>=(const drink &rightDrink) const;
-    friend std::ostream &operator<<(std::ostream &, const drink &);
+    static std::map<int, baseType> intToBase;
+    static std::map<int, tempType> intToTemp;
+    static std::map<int, sizeType> intToSize;
+    bool operator>=(const Drink &rightDrink) const;
+    friend std::ostream &operator<<(std::ostream &, const Drink &);
 
 private:
     baseType base;
