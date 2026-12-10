@@ -1,0 +1,7 @@
+LAYOUT(MainAppWindow, 720, 420)
+END_LAYOUT
+
+LAYOUT(DrinkForm, 700, 400)
+	ITEM(Upp::Switch, base, SetLabel(t_("Coffee\nTea\nCream")).LeftPosZ(28, 60).TopPosZ(28, 52))
+END_LAYOUT
+

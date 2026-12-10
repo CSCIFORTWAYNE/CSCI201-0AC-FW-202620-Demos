@@ -1,0 +1,16 @@
+uses
+	CtrlLib,
+	AutoScroller,
+	GridLayoutCtrl;
+
+file
+	drink.cpp,
+	drink.h,
+	DrinkFormV2.cpp,
+	DrinkFormV2.h,
+	main.cpp,
+	DrinkFormV2.lay;
+
+mainconfig
+	"" = "GUI";
+
