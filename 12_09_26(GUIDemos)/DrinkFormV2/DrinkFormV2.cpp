@@ -12,10 +12,13 @@ DrinkFormV2::DrinkFormV2()
 	theDrink = nullptr;
 	numFlav = 0;
 	writeBtn.SetLabel("Complete Order").SetFont(Upp::StdFontZ(16));
+	scroller_view.colorHolder.Add(color.HSizePosZ().VSizePosZ());
+	color.WithHex();
 	
 	scroller_view.base = -1;
 	scroller_view.size = -1;
 	scroller_view.temp = -1;
+	scroller_view.numDrinks.SetData(1);
 	
 	for(int i = 0; i < NUM_DAIRY; i++)
 	{
@@ -23,12 +26,16 @@ DrinkFormV2::DrinkFormV2()
 	}
 	scroller_view.dairy.SetLineCy(24);
 	scroller_view.dairy.GoBegin();
-	scroller_view.flavorOptions.SetColumns(3);
+	scroller_view.flavorOptions.SetColumns(1);
 	int i = 0;
+	optree.SetRoot("All Flavors");
+	optree.Add(0, "Gourmand");
+	optree.Add(0,"Fruit");
 	for(std::map<flavType, std::string>::iterator it = Drink::flavToStr.begin(); it != Drink::flavToStr.end(); ++it)
 	{
-		flavor[i].SetLabel(it->second.c_str()).SetFont(Upp::StdFontZ(16));
-		scroller_view.flavorOptions.Add(flavor[i]);
+		//flavor[i].SetLabel(it->second.c_str()).SetFont(Upp::StdFontZ(16));
+		//scroller_view.flavorOptions.Add(flavor[i]);
+		optree.Add(i%2 + 1, flavor[i], it->second.c_str());
 		flavor[i] <<[&, this, i]
 		{
 			handleFlavor(i);
@@ -36,6 +43,14 @@ DrinkFormV2::DrinkFormV2()
 		i++;
 	}
 	
+	scroller_view.flavorOptions.Add(optree);
+	optree.WhenOption = [&, this]
+	{
+		for(int i = 0; i < NUM_FLAV; i++)
+		{
+			handleFlavor(i);
+		}
+	};
 	scroller_view.base << [&,this]
 	{
 		b = Drink::intToBase[(int)scroller_view.base];
@@ -199,20 +214,29 @@ void DrinkFormV2::saveDrink()
 			}
 		}
 	}
-	order.push_back(theDrink);
-	std::ostringstream drinkStr;
-	drinkStr << *theDrink << std::endl;
-	scroller_view.drinkList.Append(drinkStr.str());
+	std::string colorStr = color.GetData().ToString().ToStd();
+	int numDrinks = scroller_view.numDrinks.GetData();
+	for (int i = 0; i < numDrinks; i++)
+	{
+		Drink * drinkToAdd = new Drink(*theDrink);
+		order.push_back(drinkToAdd);
+		std::ostringstream drinkStr;
+		drinkStr << *theDrink << std::endl;
+		scroller_view.drinkList.Append(drinkStr.str());
+	}
+	delete theDrink;
 	scroller_view.base = -1;
 	scroller_view.temp = -1;
 	scroller_view.size = -1;
 	theDrink = nullptr;
 	scroller_view.dairy.GoBegin();
 	numFlav = 0;
-	for(int i = 0; i < NUM_FLAV; i++)
+	scroller_view.numDrinks.SetData(1);
+	optree.Set(0,0);
+	/*for(int i = 0; i < NUM_FLAV; i++)
 	{
 		flavor[i] = 0;
-	}
+	}*/
 	scroller_view.price.SetData("");
 	scroller_view.writeBtnHolder.Add(writeBtn.HSizePosZ().VSizePosZ());
 }
@@ -239,5 +263,9 @@ void DrinkFormV2::saveOrder()
 DrinkFormV2::~DrinkFormV2()
 {
 	delete theDrink;
+	for(Drink *d:order)
+	{
+		delete d;
+	}
 	theDrink = nullptr;
 }

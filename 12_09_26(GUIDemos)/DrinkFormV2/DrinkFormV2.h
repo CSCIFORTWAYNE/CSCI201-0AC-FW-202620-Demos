@@ -39,6 +39,7 @@ private:
 	int numFlav;
 	Button writeBtn;
 	OptionTree optree;
+	ColorPusher color;
 };
 
 
