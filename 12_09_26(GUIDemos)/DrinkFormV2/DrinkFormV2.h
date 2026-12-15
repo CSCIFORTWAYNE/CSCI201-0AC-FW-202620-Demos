@@ -10,6 +10,8 @@ using namespace Upp;
 #include <CtrlCore/lay.h>
 #include <AutoScroller/AutoScroller.h>
 #include <vector>
+#include <sstream>
+#include <fstream>
 
 #include "drink.h"
 
@@ -18,6 +20,12 @@ class DrinkFormV2 : public WithMainAppWindow<TopWindow> {
 public:
 	DrinkFormV2();
 	void checkPrice();
+	~DrinkFormV2();
+	void handleFlavor(int i);
+	std::string getFlavorStr(int i);
+	void saveDrink();
+	void saveOrder();
+	
 private:
 	WithDrinkForm<ParentCtrl> scroller_view;
 	AutoScroller scroller;
@@ -28,6 +36,9 @@ private:
 	std::string d;
 	Drink * theDrink;
 	std::vector<Drink *> order;
+	int numFlav;
+	Button writeBtn;
+	OptionTree optree;
 };
 
 
