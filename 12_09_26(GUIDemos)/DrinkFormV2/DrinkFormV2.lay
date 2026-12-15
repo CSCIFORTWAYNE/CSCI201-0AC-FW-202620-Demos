@@ -1,4 +1,4 @@
-LAYOUT(MainAppWindow, 244, 420)
+LAYOUT(MainAppWindow, 704, 420)
 END_LAYOUT
 
 LAYOUT(DrinkForm, 700, 400)

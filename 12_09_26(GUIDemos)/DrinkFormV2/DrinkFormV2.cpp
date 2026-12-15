@@ -9,6 +9,7 @@ DrinkFormV2::DrinkFormV2()
 	Add(scroller.SizePos());
 	CtrlLayout(scroller_view);
 	scroller.AddPane(scroller_view);
+	theDrink = nullptr;
 	
 	scroller_view.base = -1;
 	scroller_view.size = -1;
@@ -27,5 +28,28 @@ DrinkFormV2::DrinkFormV2()
 		flavor[i].SetLabel(it->second.c_str()).SetFont(Upp::StdFontZ(16));
 		scroller_view.flavorOptions.Add(flavor[i]);
 		i++;
+	}
+	
+	scroller_view.base << [&,this]
+	{
+		b = Drink::intToBase[(int)scroller_view.base];
+		if(theDrink != nullptr)
+		{
+			theDrink->setBase(b);
+		}
+		checkPrice();
+	};
+}
+
+
+void DrinkFormV2::checkPrice()
+{
+	if((int)scroller_view.base != -1 && (int)scroller_view.temp != -1 && (int)scroller_view.size != -1)
+	{
+		if(theDrink == nullptr)
+		{
+			d = scroller_view.dairy.GetData().ToString().ToStd();
+			theDrink = new Drink(b,t,s,d);
+		}
 	}
 }

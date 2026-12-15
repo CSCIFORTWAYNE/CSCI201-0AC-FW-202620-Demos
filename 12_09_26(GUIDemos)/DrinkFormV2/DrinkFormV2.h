@@ -9,6 +9,7 @@ using namespace Upp;
 #define LAYOUTFILE <DrinkFormV2/DrinkFormV2.lay>
 #include <CtrlCore/lay.h>
 #include <AutoScroller/AutoScroller.h>
+#include <vector>
 
 #include "drink.h"
 
@@ -16,10 +17,17 @@ using namespace Upp;
 class DrinkFormV2 : public WithMainAppWindow<TopWindow> {
 public:
 	DrinkFormV2();
+	void checkPrice();
 private:
 	WithDrinkForm<ParentCtrl> scroller_view;
 	AutoScroller scroller;
 	Option flavor[NUM_FLAV];
+	baseType b;
+	tempType t;
+	sizeType s;
+	std::string d;
+	Drink * theDrink;
+	std::vector<Drink *> order;
 };
 
 
