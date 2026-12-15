@@ -243,7 +243,8 @@ void DrinkFormV2::saveDrink()
 
 void DrinkFormV2::saveOrder()
 {
-	std::ofstream outFile("order.txt");
+	//std::ofstream outFile("order.txt");
+	SelectFileOut outFile("Text files\t*.txt");
 	std::ostringstream out;
 	out << std::setprecision(2) << std::showpoint << std::fixed;
 	
@@ -255,7 +256,7 @@ void DrinkFormV2::saveOrder()
 	}
 	out << "Total: $" << total;
 	outFile << out.str();
-	outFile.close();
+	outFile.Close();
 	Close();
 	
 }
